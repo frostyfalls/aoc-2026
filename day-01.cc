@@ -58,4 +58,17 @@ int main(int argc, char **argv)
 		++i;
 	}
 	std::println("{}", topMultiplied);
+
+	std::sort(std::begin(idPairs), std::end(idPairs),
+			[](auto &a, auto &b) { return a.second < b.second; });
+
+	i = 1;
+	int bottomMultiplied = 1;
+	for (const auto &[id, count] : idPairs) {
+		if (i > 3)
+			break;
+		bottomMultiplied *= id;
+		++i;
+	}
+	std::println("{}", bottomMultiplied);
 }
