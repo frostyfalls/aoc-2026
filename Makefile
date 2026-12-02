@@ -2,7 +2,7 @@
 
 CXX = g++
 CXXFLAGS = -std=c++23 -Wall -Wextra
-BIN = day-01
+BIN = day-01 day-02
 
 all: $(BIN)
 
