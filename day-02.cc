@@ -9,6 +9,27 @@
 #include <print>
 #include <string>
 
+std::map<char, int> waypoints = {
+	{'o', 1}, {'y', 2}, {'g', 3}, {'b', 4}, {'v', 5}, {'r', 6},
+};
+
+int calculateDistance(const std::string &program)
+{
+	int previousPoint = waypoints['r'];
+	int totalDistance = 0;
+
+	for (const char &p : program) {
+		int distance = waypoints[p];
+		if (previousPoint >= distance) {
+			distance += 6;
+		}
+		totalDistance += distance - previousPoint;
+		previousPoint = waypoints[p];
+	}
+
+	return totalDistance;
+}
+
 int main(int argc, char **argv)
 {
 	std::string argv0 = argv[0];
@@ -32,20 +53,23 @@ int main(int argc, char **argv)
 	std::string program;
 	std::getline(inputFile, program);
 
-	std::map<char, int> waypoints = {
-		{'r', 0}, {'o', 1}, {'y', 2}, {'g', 3}, {'b', 4}, {'v', 5},
-	};
-
-	int previousPoint = waypoints['r'];
-	int totalDistance = 0;
-
+	std::map<char, int> pointCount;
 	for (char &p : program) {
-		int distance = waypoints[p];
-		if (previousPoint >= waypoints[p]) {
-			distance += 6;
-		}
-		totalDistance += distance - previousPoint;
-		previousPoint = waypoints[p];
+		++pointCount[p];
 	}
-	std::println("{}", totalDistance);
+
+	std::string sortedProgram;
+	for (const char &p : {'r', 'v', 'b', 'g', 'y', 'o'}) {
+		if (pointCount[p] == 0) {
+			continue;
+		}
+		std::string str(pointCount[p], p);
+		sortedProgram += str;
+	}
+
+	int distance = calculateDistance(program);
+	std::println("{}", distance);
+
+	int sortedDistance = calculateDistance(sortedProgram);
+	std::println("{}", sortedDistance);
 }
