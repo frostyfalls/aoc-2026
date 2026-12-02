@@ -32,23 +32,20 @@ int main(int argc, char **argv)
 	std::string program;
 	std::getline(inputFile, program);
 
-	std::map<char, int> positions;
-	positions['r'] = 0;
-	positions['o'] = 1;
-	positions['y'] = 2;
-	positions['g'] = 3;
-	positions['b'] = 4;
-	positions['v'] = 5;
-	int prevPos = positions['r'];
-	int distance = 0;
+	std::map<char, int> waypoints = {
+		{'r', 0}, {'o', 1}, {'y', 2}, {'g', 3}, {'b', 4}, {'v', 5},
+	};
 
-	for (char &c : program) {
-		int pos = positions[c];
-		if (prevPos >= pos) {
+	int previousPoint = waypoints['r'];
+	int totalDistance = 0;
+
+	for (char &p : program) {
+		int distance = waypoints[p];
+		if (previousPoint >= waypoints[p]) {
 			distance += 6;
 		}
-		distance += pos - prevPos;
-		prevPos = pos;
+		totalDistance += distance - previousPoint;
+		previousPoint = waypoints[p];
 	}
-	std::println("{}", distance);
+	std::println("{}", totalDistance);
 }
